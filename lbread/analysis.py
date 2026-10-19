@@ -98,7 +98,24 @@ class Q1Result:
     summary: dict[str, Any] = field(default_factory=dict)
 
 
-def q1(panel: Panel, pairs: pd.DataFrame, rank: pd.DataFrame) -> Q1Result:
+def _stem(slug_: str) -> str:
+    from lbread.data import split_effort
+    return split_effort(slug_.rsplit("__", 1)[0])[0]
+
+
+def noise_rate_for(baseline: pd.DataFrame, benchmark: str) -> tuple[float, str, int]:
+    """(rerun flip rate, source, systems it comes from): the benchmark's own where it has
+    reruns, else the pooled rate, flagged."""
+    own = baseline[baseline["benchmark"] == benchmark]
+    if len(own):
+        r = own.iloc[0]
+        return float(r["rate"]), benchmark, int(r["systems"])
+    r = baseline[baseline["benchmark"] == "pooled"].iloc[0]
+    return float(r["rate"]), "pooled (benchmark has no reruns)", int(r["systems"])
+
+
+def q1(panel: Panel, pairs: pd.DataFrame, rank: pd.DataFrame,
+       noise_rate: tuple[float, str, int] | None = None) -> Q1Result:
     pos = dict(zip(rank["slug"], rank["rank"], strict=True))
     df = pairs.copy()
     df["rank_a"] = df["a"].map(pos)
@@ -123,6 +140,18 @@ def q1(panel: Panel, pairs: pd.DataFrame, rank: pd.DataFrame) -> Q1Result:
     df["sep_bh_allpairs"] = live & (df["q_allpairs"] < Q)
     # Direction of a separable pair, in leaderboard terms.
     df["higher"] = np.where(df["delta"] > 0, df["b"], np.where(df["delta"] < 0, df["a"], ""))
+    # Second pass: twins are two systems of the same model stem (effort suffix stripped) at two
+    # efforts or two scaffolds; the paper's system definition keeps them distinct.
+    df["twin_same_stem"] = [_stem(a) == _stem(b) for a, b in zip(df["a"], df["b"], strict=True)]
+    if noise_rate is not None:
+        r, src, nsys = noise_rate
+        # A rough execution-noise standard error on the paired difference: each cell flips on a
+        # rerun with probability r independently, so each arm's rate carries variance r(1-r)/n
+        # and the difference about twice that. Descriptive only; r comes from `src`.
+        df["exec_noise_se"] = np.sqrt(2.0 * r * (1.0 - r) / df["n_shared"])
+        df["exec_noise_rate"] = r
+        df["exec_noise_source"] = src
+        df["exec_noise_systems"] = nsys
     df["tango_excludes_zero"] = (df["tango_lo"] > 0) | (df["tango_hi"] < 0)
     adjacent = df[df["adjacent"]].sort_values("rank_hi").reset_index(drop=True)
 
@@ -150,6 +179,11 @@ def q1(panel: Panel, pairs: pd.DataFrame, rank: pd.DataFrame) -> Q1Result:
         "allpairs_separable": int(df["sep_bh_allpairs"].sum()),
         "allpairs_live": int(live.sum()),
         "adjacent_tango_excludes_zero": int(adjacent["tango_excludes_zero"].sum()),
+        "adjacent_twins": int(adjacent["twin_same_stem"].sum()),
+        "adjacent_twins_sep_uncorrected": int((adjacent["twin_same_stem"] & adjacent["sep_uncorrected"]).sum()),
+        "adjacent_twins_sep_bh_adjacent": int((adjacent["twin_same_stem"] & adjacent["sep_bh_adjacent"]).sum()),
+        "adjacent_gap_max": float(adjacent["gap"].max()) if len(adjacent) else math.nan,
+        "floor_6_over_n": 6 / panel.n_tasks,
         "horizon_top_half_ranks": int(len(top)),
         "horizon_censored": int(top["censored"].sum()),
         "horizon_median": None if math.isinf(med) else med,
@@ -167,6 +201,9 @@ def q1_outcome(summaries: list[dict[str, Any]]) -> dict[str, Any]:
     allp = sum(s["sep_bh_allpairs_adjacent"] for s in summaries)
     share = bh_adj / n
     share_unc = unc / n
+    excl = [s for s in summaries if s["benchmark"] != "usaco"]
+    n_excl = sum(s["n_adjacent_live"] for s in excl)
+    twins = sum(s["adjacent_twins"] for s in summaries)
     if share < 0.10:
         outcome = "Q1-A" if share_unc < 0.20 else "Q1-A (BH count) but the uncorrected share is not below 20%"
     elif share <= 0.50:
@@ -175,7 +212,13 @@ def q1_outcome(summaries: list[dict[str, Any]]) -> dict[str, Any]:
         outcome = "Q1-C"
     return {"n_adjacent": n, "sep_bh_adjacent": bh_adj, "share_bh_adjacent": share,
             "sep_uncorrected": unc, "share_uncorrected": share_unc,
-            "sep_bh_allpairs": allp, "share_bh_allpairs": allp / n, "outcome": outcome}
+            "sep_bh_allpairs": allp, "share_bh_allpairs": allp / n, "outcome": outcome,
+            "n_adjacent_excluding_usaco": n_excl,
+            "sep_bh_adjacent_excluding_usaco": sum(s["sep_bh_adjacent"] for s in excl),
+            "sep_uncorrected_excluding_usaco": sum(s["sep_uncorrected"] for s in excl),
+            "adjacent_twins": twins,
+            "adjacent_twins_sep_uncorrected": sum(s["adjacent_twins_sep_uncorrected"] for s in summaries),
+            "adjacent_twins_sep_bh_adjacent": sum(s["adjacent_twins_sep_bh_adjacent"] for s in summaries)}
 
 
 # ---------- Q2 ----------
@@ -258,7 +301,11 @@ def q2(panel: Panel, q1r: Q1Result, power_table: PairedPower) -> dict[str, Any]:
 
 
 def rerun_baseline(rp: pd.DataFrame) -> pd.DataFrame:
+    """Per benchmark with reruns, and pooled. Pass a subset of run pairs for the clean-rerun
+    sensitivities; a benchmark absent from the subset falls back to pooled in q3a."""
     rows = []
+    if len(rp) == 0:
+        return pd.DataFrame(columns=["benchmark", "run_pairs", "systems", "discordant", "shared", "rate", "wilson_lo", "wilson_hi"])
     for b, d in rp.groupby("benchmark", sort=True):
         k, n = int(d["discordant"].sum()), int(d["n_shared"].sum())
         lo, hi = wilson(k, n)
@@ -388,8 +435,14 @@ def q3b(panel: Panel, q1r: Q1Result, *, merge_aliases: bool = False) -> pd.DataF
     live = ~df["excluded"]
     df["q_perm"] = np.nan
     df.loc[live, "q_perm"] = bh(df.loc[live, "p_perm"].to_numpy(), Q)
+    # Second pass (2026-10-19, after the independent check): the exact sign test is a second
+    # gate, BH within benchmark like the permutation one. The spec allowed either test.
+    df["q_sign"] = np.nan
+    df.loc[live, "q_sign"] = bh(df.loc[live, "p_sign"].to_numpy(), Q)
     df["boot_excludes_zero"] = (df["boot_lo"] > 0) | (df["boot_hi"] < 0)
     df["tier3_interaction"] = live & (df["q_perm"] < Q) & df["boot_excludes_zero"]
+    df["tier3_sign_gate"] = live & (df["q_sign"] < Q) & df["boot_excludes_zero"]
+    df["tier3_both_gates"] = df["tier3_interaction"] & df["tier3_sign_gate"]
     df["opposite_double_rejection"] = df["tier2_kind"] == "opposite"
     df["tier3_or_opposite"] = df["tier3_interaction"] | df["opposite_double_rejection"]
     return df
@@ -429,6 +482,9 @@ def q3_summary(a: pd.DataFrame, b: pd.DataFrame, benchmark: str) -> dict[str, An
            "tier2_opposite": int((lb["tier2_kind"] == "opposite").sum()) if len(lb) else 0,
            "tier2_shift_uncorrected": int(lb["tier2_shift_uncorrected"].sum()) if len(lb) else 0,
            "tier3_interaction": int(lb["tier3_interaction"].sum()) if len(lb) else 0,
+           "tier3_sign_gate": int(lb["tier3_sign_gate"].sum()) if len(lb) else 0,
+           "tier3_both_gates": int(lb["tier3_both_gates"].sum()) if len(lb) else 0,
+           "tier3_sign_bh_only": int((lb["q_sign"] < Q).sum()) if len(lb) else 0,
            "tier3_perm_bh_only": int((lb["q_perm"] < Q).sum()) if len(lb) else 0,
            "tier3_boot_only": int(lb["boot_excludes_zero"].sum()) if len(lb) else 0,
            "tier3_or_opposite": int(lb["tier3_or_opposite"].sum()) if len(lb) else 0,

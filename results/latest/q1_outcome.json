@@ -6,5 +6,11 @@
   "share_uncorrected": 0.014388489208633094,
   "sep_bh_allpairs": 3,
   "share_bh_allpairs": 0.01079136690647482,
-  "outcome": "Q1-A"
+  "outcome": "Q1-A",
+  "n_adjacent_excluding_usaco": 265,
+  "sep_bh_adjacent_excluding_usaco": 0,
+  "sep_uncorrected_excluding_usaco": 0,
+  "adjacent_twins": 36,
+  "adjacent_twins_sep_uncorrected": 0,
+  "adjacent_twins_sep_bh_adjacent": 0
 }

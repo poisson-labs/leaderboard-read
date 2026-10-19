@@ -1,10 +1,10 @@
-benchmark,label,n_i,K,n_pairs,n_pairs_excluded,n_adjacent,n_adjacent_live,sep_uncorrected,sep_bh_adjacent,sep_bh_allpairs_adjacent,allpairs_separable,allpairs_live,adjacent_tango_excludes_zero,horizon_top_half_ranks,horizon_censored,horizon_median,horizon_median_beyond_table
-assistantbench,AssistantBench,33,30,435,0,29,29,0,0,0,0,435,0,15,15,,True
-corebench_hard,CORE-Bench Hard,45,56,1540,0,55,55,1,0,0,521,1540,1,28,0,24.0,False
-gaia,GAIA,165,34,561,0,33,33,0,0,0,373,561,0,17,0,6.0,False
-onlinemind2web,Online-Mind2Web,300,23,253,0,22,22,0,0,0,119,253,0,11,0,8.0,False
-scicode,SciCode,65,37,666,0,36,36,0,0,0,0,666,0,18,18,,True
-scienceagentbench,ScienceAgentBench,102,25,300,0,24,24,0,0,0,92,300,1,12,0,13.5,False
-swebench_verified_mini,SWE-bench Verified Mini,50,26,325,0,25,25,0,0,0,211,325,0,13,0,5.0,False
-taubench_airline,tau-bench Airline,50,42,861,0,41,41,0,0,0,204,861,0,21,0,23.0,False
-usaco,USACO,307,14,91,0,13,13,4,3,3,71,91,4,7,0,2.0,False
+benchmark,label,n_i,K,n_pairs,n_pairs_excluded,n_adjacent,n_adjacent_live,sep_uncorrected,sep_bh_adjacent,sep_bh_allpairs_adjacent,allpairs_separable,allpairs_live,adjacent_tango_excludes_zero,adjacent_twins,adjacent_twins_sep_uncorrected,adjacent_twins_sep_bh_adjacent,adjacent_gap_max,floor_6_over_n,horizon_top_half_ranks,horizon_censored,horizon_median,horizon_median_beyond_table
+assistantbench,AssistantBench,33,30,435,0,29,29,0,0,0,0,435,0,10,0,0,0.030303030303030304,0.18181818181818182,15,15,,True
+corebench_hard,CORE-Bench Hard,45,56,1540,0,55,55,1,0,0,521,1540,1,4,0,0,0.15555555555555556,0.13333333333333333,28,0,24.0,False
+gaia,GAIA,165,34,561,0,33,33,0,0,0,373,561,0,5,0,0,0.09696969696969698,0.03636363636363636,17,0,6.0,False
+onlinemind2web,Online-Mind2Web,300,23,253,0,22,22,0,0,0,119,253,0,3,0,0,0.053333333333333344,0.02,11,0,8.0,False
+scicode,SciCode,65,37,666,0,36,36,0,0,0,0,666,0,13,0,0,0.015384615384615385,0.09230769230769231,18,18,,True
+scienceagentbench,ScienceAgentBench,102,25,300,0,24,24,0,0,0,92,300,1,2,0,0,0.05882352941176471,0.058823529411764705,12,0,13.5,False
+swebench_verified_mini,SWE-bench Verified Mini,50,26,325,0,25,25,0,0,0,211,325,0,2,0,0,0.09999999999999998,0.12,13,0,5.0,False
+taubench_airline,tau-bench Airline,50,42,861,0,41,41,0,0,0,204,861,0,3,0,0,0.060000000000000026,0.12,21,0,23.0,False
+usaco,USACO,307,14,91,0,13,13,4,3,3,71,91,4,0,0,0,0.11726384364820841,0.019543973941368076,7,0,2.0,False
