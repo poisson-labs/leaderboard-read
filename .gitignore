@@ -1,0 +1,7 @@
+# Raw downloads are fetched by scripts/fetch.py at pinned revisions; never committed.
+data/raw/
+# Local virtualenv and Python caches.
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
