@@ -1,0 +1,72 @@
+{
+  "written": "2026-10-19T17:39:53-0400",
+  "freeze_commit": "99ecf0b0ce85d54998cefb08560d793a4fc150e5",
+  "source_rev": "e7ec46439b68badb3f87e55230bcf128c76a992a",
+  "prove": {
+    "installed_version": "0.0.1",
+    "checkout_head": "98dc6af0e8b66f733c98d3867035e21bba5c219d",
+    "checkout_dirty": false,
+    "expected_head": "98dc6af0e8b66f733c98d3867035e21bba5c219d"
+  },
+  "seed": 20261019,
+  "B": 10000,
+  "python": "3.11.7",
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "pyarrow": "26.0.0",
+    "proofload": "0.0.1",
+    "matplotlib": "3.11.2"
+  },
+  "replicates": {
+    "cells": 28646,
+    "replicated_cells": 1227,
+    "discordant_replicated_cells": 176,
+    "systems_with_reruns": 16,
+    "run_pairs": 18,
+    "run_pair_task_pairs": 1327,
+    "run_pair_discordant": 192
+  },
+  "alias_groups": 9,
+  "benchmarks": {
+    "assistantbench": {
+      "label": "AssistantBench",
+      "n_i": 33
+    },
+    "corebench_hard": {
+      "label": "CORE-Bench Hard",
+      "n_i": 45
+    },
+    "gaia": {
+      "label": "GAIA",
+      "n_i": 165
+    },
+    "onlinemind2web": {
+      "label": "Online-Mind2Web",
+      "n_i": 300
+    },
+    "scicode": {
+      "label": "SciCode",
+      "n_i": 65
+    },
+    "scienceagentbench": {
+      "label": "ScienceAgentBench",
+      "n_i": 102
+    },
+    "swebench_verified_mini": {
+      "label": "SWE-bench Verified Mini",
+      "n_i": 50
+    },
+    "taubench_airline": {
+      "label": "tau-bench Airline",
+      "n_i": 50
+    },
+    "usaco": {
+      "label": "USACO",
+      "n_i": 307
+    }
+  },
+  "seconds": 171.1
+}

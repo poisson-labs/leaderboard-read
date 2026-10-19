@@ -1,0 +1,19 @@
+benchmark,rank,slug,d_star,censored,max_d
+harbor,1,GPT-5.5__codex,6.0,False,17
+harbor,2,GPT-5.5__terminus-2,7.0,False,16
+harbor,3,Opus 4.8__claude-code,9.0,False,15
+harbor,4,Opus 4.8__terminus-2,8.0,False,14
+harbor,5,Gemini 3.1__gemini-cli,13.0,False,13
+harbor,6,GLM 5.2__claude-code,,True,12
+harbor,7,Gemini 3.1__terminus-2,,True,11
+harbor,8,Kimi K2.6__claude-code,,True,10
+harbor,9,GLM 5.2__terminus-2,,True,9
+harbor,10,Kimi K2.6__terminus-2,,True,8
+harbor,11,MiniMax M3__claude-code,,True,7
+harbor,12,DeepSeek V4__terminus-2,,True,6
+harbor,13,MiMo V2.5__claude-code,,True,5
+harbor,14,MiMo V2.5__terminus-2,,True,4
+harbor,15,MiniMax M3__terminus-2,,True,3
+harbor,16,Qwen3.7__claude-code,,True,2
+harbor,17,Qwen3.7__terminus-2,,True,1
+harbor,18,DeepSeek V4__claude-code,,True,0

@@ -5,3 +5,5 @@ data/raw/
 __pycache__/
 *.pyc
 .DS_Store
+# Prove stores are rebuilt by `make all` from data/canonical/.
+store/

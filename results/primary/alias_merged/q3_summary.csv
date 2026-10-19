@@ -1,0 +1,10 @@
+benchmark,swaps,swaps_live,swaps_unchanged,swaps_flip_lb_above_0.10,compensating_ab,compensating_abc,narrative_flat_and_churning,flip_rate_min,flip_rate_median,flip_rate_max,baseline_source,baseline_wilson_hi,quartets,quartets_live,tier1_sign_reversal,tier1_tie_at_zero,tier2_shift,tier2_significant_to_unchanged,tier2_unchanged_to_significant,tier2_opposite,tier2_shift_uncorrected,tier3_interaction,tier3_perm_bh_only,tier3_boot_only,tier3_or_opposite,perm_sign_agree_at_0.05
+assistantbench,12,12,12,0,0,0,0,0.0,0.06060606060606061,0.12121212121212122,assistantbench,0.16539405451251493,66,66,18,29,0,0,0,0,0,0,0,6,0,66
+corebench_hard,29,29,25,21,17,4,7,0.1111111111111111,0.26666666666666666,0.4888888888888889,corebench_hard,0.19962465264336157,238,238,46,24,70,29,41,0,73,1,1,28,1,235
+gaia,14,14,6,14,6,3,3,0.21212121212121213,0.34545454545454546,0.48484848484848486,gaia,0.22375386240715145,91,91,41,4,55,19,20,16,53,61,61,63,61,89
+onlinemind2web,10,10,4,10,4,4,3,0.22333333333333333,0.31,0.35,pooled (benchmark has no reruns),0.16464109536439336,45,45,19,4,28,18,8,2,32,24,24,24,24,45
+scicode,30,30,30,0,0,0,0,0.0,0.03870192307692308,0.07936507936507936,scicode,0.16776146218559615,135,135,23,36,0,0,0,0,8,0,0,11,0,135
+scienceagentbench,6,6,2,6,2,0,0,0.16666666666666666,0.22549019607843138,0.28431372549019607,pooled (benchmark has no reruns),0.16464109536439336,15,15,3,1,6,6,0,0,7,0,0,0,0,15
+swebench_verified_mini,2,2,1,2,1,0,0,0.22,0.32,0.42,swebench_verified_mini,0.2402662646182697,1,1,1,0,1,1,0,0,1,1,1,1,1,1
+taubench_airline,28,28,19,28,19,16,5,0.24,0.4,0.54,pooled (benchmark has no reruns),0.16464109536439336,133,133,36,13,34,30,4,0,53,2,2,23,2,128
+usaco,1,1,0,1,0,0,0,0.2931596091205212,0.2931596091205212,0.2931596091205212,usaco,0.136074059349555,0,0,0,0,0,0,0,0,0,0,0,0,0,0

@@ -1,0 +1,54 @@
+{
+  "claude_3_7_sonnet": [
+    "claude_3_7_sonnet_20250219default",
+    "claude_3_7_sonnet_20250219high",
+    "claude_3_7_sonnet_20250219low",
+    "claude_3_7_sonnetdefault",
+    "claude_3_7_sonnethigh"
+  ],
+  "claude_haiku_4_5": [
+    "claude_haiku_4_5_20251001default",
+    "claude_haiku_4_5_20251001high",
+    "claude_haiku_4_5default"
+  ],
+  "claude_opus_4_1": [
+    "claude_opus_4_1_20250805default",
+    "claude_opus_4_1_20250805high",
+    "claude_opus_4_1default",
+    "claude_opus_4_1high"
+  ],
+  "claude_opus_4": [
+    "claude_opus_4_20250514default",
+    "claude_opus_4_20250514high",
+    "claude_opus_4default"
+  ],
+  "claude_opus_4_5": [
+    "claude_opus_4_5_20251101default",
+    "claude_opus_4_5_20251101high",
+    "claude_opus_4_5default"
+  ],
+  "claude_sonnet_4_5": [
+    "claude_sonnet_4_5_20250929default",
+    "claude_sonnet_4_5_20250929high",
+    "claude_sonnet_4_5default",
+    "claude_sonnet_4_5high"
+  ],
+  "gemini_2_0_flash": [
+    "gemini_2_0_flash_001high",
+    "gemini_2_0_flashdefault"
+  ],
+  "gpt_5": [
+    "gpt_5_2025_08_07default",
+    "gpt_5_2025_08_07medium",
+    "gpt_5default",
+    "gpt_5high",
+    "gpt_5medium",
+    "gpt_5minimal"
+  ],
+  "o3": [
+    "o3_2025_04_03default",
+    "o3_2025_04_16default",
+    "o3_2025_04_16low",
+    "o3_2025_04_16medium"
+  ]
+}

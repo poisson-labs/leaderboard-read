@@ -1,0 +1,118 @@
+grouping,tasks,model,scaffold_a,scaffold_b,n11,n10,n01,n00
+algotune,5,DeepSeek V4,claude-code,terminus-2,0,0,0,5
+algotune,5,GLM 5.2,claude-code,terminus-2,0,0,1,4
+algotune,5,GPT-5.5,codex,terminus-2,0,1,1,3
+algotune,5,Gemini 3.1,gemini-cli,terminus-2,0,0,1,4
+algotune,5,Kimi K2.6,claude-code,terminus-2,0,0,0,5
+algotune,5,MiMo V2.5,claude-code,terminus-2,0,0,0,5
+algotune,5,MiniMax M3,claude-code,terminus-2,0,0,0,5
+algotune,5,Opus 4.8,claude-code,terminus-2,0,1,1,3
+algotune,5,Qwen3.7,claude-code,terminus-2,0,0,0,5
+arcagi2,5,DeepSeek V4,claude-code,terminus-2,0,0,0,5
+arcagi2,5,GLM 5.2,claude-code,terminus-2,0,0,0,5
+arcagi2,5,GPT-5.5,codex,terminus-2,1,1,0,3
+arcagi2,5,Gemini 3.1,gemini-cli,terminus-2,0,1,1,3
+arcagi2,5,Kimi K2.6,claude-code,terminus-2,0,0,0,5
+arcagi2,5,MiMo V2.5,claude-code,terminus-2,0,0,0,5
+arcagi2,5,MiniMax M3,claude-code,terminus-2,0,0,0,5
+arcagi2,5,Opus 4.8,claude-code,terminus-2,0,1,0,4
+arcagi2,5,Qwen3.7,claude-code,terminus-2,0,0,0,5
+bixbench,5,DeepSeek V4,claude-code,terminus-2,0,0,1,4
+bixbench,5,GLM 5.2,claude-code,terminus-2,0,0,1,4
+bixbench,5,GPT-5.5,codex,terminus-2,1,0,1,3
+bixbench,5,Gemini 3.1,gemini-cli,terminus-2,0,0,0,5
+bixbench,5,Kimi K2.6,claude-code,terminus-2,1,0,0,4
+bixbench,5,MiMo V2.5,claude-code,terminus-2,0,0,2,3
+bixbench,5,MiniMax M3,claude-code,terminus-2,0,1,0,4
+bixbench,5,Opus 4.8,claude-code,terminus-2,0,0,0,5
+bixbench,5,Qwen3.7,claude-code,terminus-2,0,0,1,4
+featurebench,4,DeepSeek V4,claude-code,terminus-2,0,0,0,4
+featurebench,4,GLM 5.2,claude-code,terminus-2,0,1,0,3
+featurebench,4,GPT-5.5,codex,terminus-2,0,1,0,3
+featurebench,4,Gemini 3.1,gemini-cli,terminus-2,0,0,0,4
+featurebench,4,Kimi K2.6,claude-code,terminus-2,0,0,0,4
+featurebench,4,MiMo V2.5,claude-code,terminus-2,0,1,0,3
+featurebench,4,MiniMax M3,claude-code,terminus-2,0,1,0,3
+featurebench,4,Opus 4.8,claude-code,terminus-2,1,0,1,2
+featurebench,4,Qwen3.7,claude-code,terminus-2,0,0,0,4
+gaia,3,DeepSeek V4,claude-code,terminus-2,0,0,0,3
+gaia,3,GLM 5.2,claude-code,terminus-2,0,0,0,3
+gaia,3,GPT-5.5,codex,terminus-2,1,1,0,1
+gaia,3,Gemini 3.1,gemini-cli,terminus-2,0,1,0,2
+gaia,3,Kimi K2.6,claude-code,terminus-2,0,1,0,2
+gaia,3,MiMo V2.5,claude-code,terminus-2,0,0,0,3
+gaia,3,MiniMax M3,claude-code,terminus-2,0,1,0,2
+gaia,3,Opus 4.8,claude-code,terminus-2,0,0,0,3
+gaia,3,Qwen3.7,claude-code,terminus-2,0,0,0,3
+gaia2,5,DeepSeek V4,claude-code,terminus-2,0,1,1,3
+gaia2,5,GLM 5.2,claude-code,terminus-2,1,1,0,3
+gaia2,5,GPT-5.5,codex,terminus-2,1,0,0,4
+gaia2,5,Gemini 3.1,gemini-cli,terminus-2,1,0,0,4
+gaia2,5,Kimi K2.6,claude-code,terminus-2,1,0,0,4
+gaia2,5,MiMo V2.5,claude-code,terminus-2,1,1,0,3
+gaia2,5,MiniMax M3,claude-code,terminus-2,0,0,1,4
+gaia2,5,Opus 4.8,claude-code,terminus-2,2,0,1,2
+gaia2,5,Qwen3.7,claude-code,terminus-2,0,0,1,4
+gso,7,DeepSeek V4,claude-code,terminus-2,0,0,1,6
+gso,7,GLM 5.2,claude-code,terminus-2,0,2,0,5
+gso,7,GPT-5.5,codex,terminus-2,0,0,0,7
+gso,7,Gemini 3.1,gemini-cli,terminus-2,0,0,0,7
+gso,7,Kimi K2.6,claude-code,terminus-2,0,0,0,7
+gso,7,MiMo V2.5,claude-code,terminus-2,0,1,0,6
+gso,7,MiniMax M3,claude-code,terminus-2,0,1,0,6
+gso,7,Opus 4.8,claude-code,terminus-2,0,0,1,6
+gso,7,Qwen3.7,claude-code,terminus-2,0,0,0,7
+hle,8,DeepSeek V4,claude-code,terminus-2,0,0,1,7
+hle,8,GLM 5.2,claude-code,terminus-2,0,1,0,7
+hle,8,GPT-5.5,codex,terminus-2,1,1,0,6
+hle,8,Gemini 3.1,gemini-cli,terminus-2,1,1,0,6
+hle,8,Kimi K2.6,claude-code,terminus-2,0,1,0,7
+hle,8,MiMo V2.5,claude-code,terminus-2,0,0,0,8
+hle,8,MiniMax M3,claude-code,terminus-2,0,0,0,8
+hle,8,Opus 4.8,claude-code,terminus-2,1,0,0,7
+hle,8,Qwen3.7,claude-code,terminus-2,1,1,0,6
+labbench,4,DeepSeek V4,claude-code,terminus-2,0,0,0,4
+labbench,4,GLM 5.2,claude-code,terminus-2,0,0,1,3
+labbench,4,GPT-5.5,codex,terminus-2,1,0,0,3
+labbench,4,Gemini 3.1,gemini-cli,terminus-2,0,2,1,1
+labbench,4,Kimi K2.6,claude-code,terminus-2,0,0,0,4
+labbench,4,MiMo V2.5,claude-code,terminus-2,0,0,0,4
+labbench,4,MiniMax M3,claude-code,terminus-2,0,1,0,3
+labbench,4,Opus 4.8,claude-code,terminus-2,0,4,0,0
+labbench,4,Qwen3.7,claude-code,terminus-2,0,0,0,4
+scicode,3,DeepSeek V4,claude-code,terminus-2,0,0,0,3
+scicode,3,GLM 5.2,claude-code,terminus-2,0,0,0,3
+scicode,3,GPT-5.5,codex,terminus-2,0,0,0,3
+scicode,3,Gemini 3.1,gemini-cli,terminus-2,0,0,0,3
+scicode,3,Kimi K2.6,claude-code,terminus-2,0,0,0,3
+scicode,3,MiMo V2.5,claude-code,terminus-2,0,0,0,3
+scicode,3,MiniMax M3,claude-code,terminus-2,0,1,0,2
+scicode,3,Opus 4.8,claude-code,terminus-2,0,0,0,3
+scicode,3,Qwen3.7,claude-code,terminus-2,0,0,0,3
+swebenchpro,4,DeepSeek V4,claude-code,terminus-2,0,0,0,4
+swebenchpro,4,GLM 5.2,claude-code,terminus-2,0,0,0,4
+swebenchpro,4,GPT-5.5,codex,terminus-2,0,0,0,4
+swebenchpro,4,Gemini 3.1,gemini-cli,terminus-2,0,1,0,3
+swebenchpro,4,Kimi K2.6,claude-code,terminus-2,1,0,1,2
+swebenchpro,4,MiMo V2.5,claude-code,terminus-2,0,0,0,4
+swebenchpro,4,MiniMax M3,claude-code,terminus-2,0,0,0,4
+swebenchpro,4,Opus 4.8,claude-code,terminus-2,1,0,2,1
+swebenchpro,4,Qwen3.7,claude-code,terminus-2,1,0,0,3
+swebenchverified,5,DeepSeek V4,claude-code,terminus-2,0,0,0,5
+swebenchverified,5,GLM 5.2,claude-code,terminus-2,0,2,0,3
+swebenchverified,5,GPT-5.5,codex,terminus-2,0,0,0,5
+swebenchverified,5,Gemini 3.1,gemini-cli,terminus-2,0,0,0,5
+swebenchverified,5,Kimi K2.6,claude-code,terminus-2,0,0,0,5
+swebenchverified,5,MiMo V2.5,claude-code,terminus-2,0,0,0,5
+swebenchverified,5,MiniMax M3,claude-code,terminus-2,0,1,1,3
+swebenchverified,5,Opus 4.8,claude-code,terminus-2,0,0,2,3
+swebenchverified,5,Qwen3.7,claude-code,terminus-2,0,0,0,5
+tb,3,DeepSeek V4,claude-code,terminus-2,0,0,0,3
+tb,3,GLM 5.2,claude-code,terminus-2,0,1,1,1
+tb,3,GPT-5.5,codex,terminus-2,2,0,0,1
+tb,3,Gemini 3.1,gemini-cli,terminus-2,0,1,0,2
+tb,3,Kimi K2.6,claude-code,terminus-2,0,0,1,2
+tb,3,MiMo V2.5,claude-code,terminus-2,0,0,1,2
+tb,3,MiniMax M3,claude-code,terminus-2,0,0,1,2
+tb,3,Opus 4.8,claude-code,terminus-2,1,1,0,1
+tb,3,Qwen3.7,claude-code,terminus-2,0,0,0,3
