@@ -1,0 +1,19 @@
+status,benchmark,variant,rule,K,n_i,printed_rank,slug,model,scaffold,k,n_covered,pass_rate,n_clearly_better,n_clearly_beaten,best_rank,worst_rank,range_width,covers_top_rank,printed_in_range
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,1,GPT-5.5__codex,GPT-5.5,codex,23,82,0.2804878048780488,0,13,1,5,4,True,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,2,GPT-5.5__terminus-2,GPT-5.5,terminus-2,19,82,0.2317073170731707,0,11,1,7,6,True,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,3,Opus 4.8__claude-code,Opus 4.8,claude-code,18,82,0.2195121951219512,0,12,1,6,5,True,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,4,Opus 4.8__terminus-2,Opus 4.8,terminus-2,18,82,0.2195121951219512,0,11,1,7,6,True,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,5,Gemini 3.1__gemini-cli,Gemini 3.1,gemini-cli,14,82,0.1707317073170731,0,5,1,13,12,True,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,6,GLM 5.2__claude-code,GLM 5.2,claude-code,11,82,0.1341463414634146,1,1,2,17,15,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,7,Gemini 3.1__terminus-2,Gemini 3.1,terminus-2,9,82,0.1097560975609756,2,0,3,18,15,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,8,Kimi K2.6__claude-code,Kimi K2.6,claude-code,8,82,0.0975609756097561,4,0,5,18,13,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,9,GLM 5.2__terminus-2,GLM 5.2,terminus-2,7,82,0.0853658536585365,4,0,5,18,13,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,10,Kimi K2.6__terminus-2,Kimi K2.6,terminus-2,7,82,0.0853658536585365,4,0,5,18,13,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,11,MiniMax M3__claude-code,MiniMax M3,claude-code,7,82,0.0853658536585365,4,0,5,18,13,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,12,DeepSeek V4__terminus-2,DeepSeek V4,terminus-2,6,82,0.073170731707317,4,0,5,18,13,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,13,MiMo V2.5__claude-code,MiMo V2.5,claude-code,5,82,0.0609756097560975,5,0,6,18,12,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,14,MiMo V2.5__terminus-2,MiMo V2.5,terminus-2,5,82,0.0609756097560975,5,0,6,18,12,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,15,MiniMax M3__terminus-2,MiniMax M3,terminus-2,5,82,0.0609756097560975,4,0,5,18,13,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,16,Qwen3.7__claude-code,Qwen3.7,claude-code,5,82,0.0609756097560975,5,0,6,18,12,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,17,Qwen3.7__terminus-2,Qwen3.7,terminus-2,5,82,0.0609756097560975,5,0,6,18,12,False,True
+exploratory (not pre-registered),harbor,uncorrected,"exact McNemar p <= 0.05, uncorrected",18,82,18,DeepSeek V4__claude-code,DeepSeek V4,claude-code,3,82,0.0365853658536585,6,0,7,18,11,False,True

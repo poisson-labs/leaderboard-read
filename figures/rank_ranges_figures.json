@@ -1,0 +1,22 @@
+{
+  "status": "exploratory (not pre-registered)",
+  "figures": [
+    "fig4_rank_ranges_assistantbench",
+    "fig4_rank_ranges_corebench_hard",
+    "fig4_rank_ranges_gaia",
+    "fig4_rank_ranges_onlinemind2web",
+    "fig4_rank_ranges_scicode",
+    "fig4_rank_ranges_scienceagentbench",
+    "fig4_rank_ranges_swebench_verified_mini",
+    "fig4_rank_ranges_taubench_airline",
+    "fig4_rank_ranges_usaco",
+    "fig4_rank_ranges_harbor"
+  ],
+  "source": "results/rank_ranges/primary/<board>.csv",
+  "palette": {
+    "bar": "#c9c8c2",
+    "ink": "#0b0b0b",
+    "grid": "#d9d8d3",
+    "text": "#52514e"
+  }
+}

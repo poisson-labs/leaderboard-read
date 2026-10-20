@@ -1,0 +1,1 @@
+status,benchmark,variant,winner,loser,winner_printed_rank,loser_printed_rank,winner_n_covered,loser_n_covered,winner_pass_rate_covered,loser_pass_rate_covered,n_shared,winner_only,loser_only,winner_rate_shared,loser_rate_shared,p,q_allpairs
