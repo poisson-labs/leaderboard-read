@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 # Prove stores are rebuilt by `make all` from data/canonical/.
 store/
+# Intermediate paper build (make paper rewrites it).
+paper/build/
