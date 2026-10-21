@@ -7,7 +7,8 @@ They read figures/final/figures_final.json and results/ only, so run `make figur
   * the counts printed on Figures 1 and 4 equal the results tables (3 of 278 adjacent pairs; 122 swaps,
     42 under (a)+(b), 22 under (a)+(b)+(c); Harbor 0 of 17 and 9 / 4 / 0);
   * Figure 3 names every SWE-bench Verified Mini system once, with its printed rank;
-  * the SVGs carry no live text (outlines only), no date, and each file listed exists.
+  * the SVGs carry no live text (outlines only), no date, and each file listed exists;
+  * at the size the paper sets them, Figures 3 and 4 print their smallest type at 7.5 pt or more.
 """
 
 from __future__ import annotations
@@ -23,7 +24,8 @@ from lbread import BENCHMARKS, FIGURES, HARBOR_LABEL, RESULTS
 FINAL = FIGURES / "final"
 META = json.loads((FINAL / "figures_final.json").read_text())
 FIGS = {f["number"]: f for f in META["figures"]}
-BENCH = {l for l, _ in BENCHMARKS.values()} | {HARBOR_LABEL}
+BENCH = ({l for b, (l, _) in BENCHMARKS.items() if b != "taubench_airline"}
+         | {"\u03c4-bench Airline", HARBOR_LABEL})  # τ as the post writes it (2026-10-21)
 QUANTITY_NAMES = {"6/n", "paired MDE", "paired MDE n/a", "swaps", "(a)+(b)", "(a)+(b)+(c)", "HAL"}
 AXIS_UNITS = {"percentage points", "rank", "flip rate, % of shared tasks"}
 NUMERIC = [re.compile(p) for p in (r"\d+", r"\d+ / \d+    n = \d+", r"n = \d+", r"n = \d+    K = \d+")]
@@ -85,3 +87,16 @@ def test_fig3_every_system_once():
     labels = [x for x in FIGS[3]["strings"] if re.fullmatch(r"\d+  \S+", x)]
     assert labels == [f"{r}  {s}" for r, s in zip(rr["printed_rank"], rr["slug"], strict=True)]
     assert "exploratory" in FIGS[3]["title"]
+
+
+def test_fig3_fig4_print_at_least_7_5_pt():
+    from lbread.paper import FIG_DISPLAY, MIN_PRINT_PT, figure_print_sizes
+    sizes = figure_print_sizes()
+    assert set(MIN_PRINT_PT) == {3, 4} and set(FIG_DISPLAY) == {1, 2, 3, 4}
+    for n, floor in MIN_PRINT_PT.items():
+        assert sizes[n] >= floor, (n, sizes[n])
+
+
+def test_tau_label_matches_the_post():
+    for n in (1, 2, 4):
+        assert "\u03c4-bench Airline" in FIGS[n]["strings"] and "tau-bench Airline" not in FIGS[n]["strings"]
