@@ -10,13 +10,11 @@ released with Hardy, Azam, Reuel, Kochenderfer and Koyejo, *Agent Evaluation Rel
 > them the gaps are smaller than anything the benchmark could detect. Read the board in ranges, not ranks.
 
 - The post: [poissonlabs.ai/research/can-leaderboards-tell-neighbors-apart](https://poissonlabs.ai/research/can-leaderboards-tell-neighbors-apart/)
-- The paper-format copy of the post: [`paper/kolasinski-2026-leaderboard-neighbors.pdf`](paper/kolasinski-2026-leaderboard-neighbors.pdf)
 - The data: the authors' own release, [hardy-education/scaffold_eval](https://github.com/hardy-education/scaffold_eval) at `e7ec464` (MIT); see [DATA.md](DATA.md) and [NOTICE](NOTICE)
 
 One command rebuilds every table and number in the post from the committed data, and the draft figures. The
-post's four figures are drawn from those tables by the site that publishes the post; the paper's copies of
-them, exported from the published page, are in `paper/figures/` with a manifest that ties them to the result
-files here (see "Where each figure and number in the post comes from").
+post's four figures are drawn from those tables by the site that publishes the post (see "Where each figure and
+number in the post comes from").
 
 ## What was measured
 
@@ -134,22 +132,15 @@ element ids; their PNGs come back identical). `git diff results/RESULTS.md` show
 | `DEVIATIONS.md` | Every change after the data was loaded, dated, with its reason and its effect on the verdicts |
 | `prereg/` | The pre-registration as frozen before the analysis, with its checksum and a checker |
 | `tests/` | The checks `make test` runs: Prove against an independent computation, the power calculation against simulation, row counts, rank ranges, figure text |
-| `scripts/` | The pinned fetch, the build of `data/canonical/`, the reconciliation against the paper, the run-id audit, and the paper PDF build |
+| `scripts/` | The pinned fetch, the build of `data/canonical/`, the reconciliation against the paper, and the run-id audit |
 | `manifest/`, `reports/` | What the fetch downloaded (sizes and sha256), and the reconciliation of the data against every count in the paper |
-| `paper/` | The paper-format PDF of the post, its source text and references, and under `figures/` the post's four figures as exported from the published page, with their manifest |
 | `NOTICE`, `DATA.md` | The terms of every third-party item the repository ships, derives from, fetches or installs; where the data comes from |
 
 ## Where each figure and number in the post comes from
 
 `CHECK.md` gives every headline number its inputs, filters, formula and value, so each can be recomputed in a few
 lines without Prove. The post's figures are drawn from the files below by the site that publishes the post
-(components that read the rows of these tables at build time), not by this repository. `paper/figures/` holds
-the paper's copies: each figure's window exported from the published page's production build as SVG with every
-glyph a path, plus a 600 dpi PNG, and `manifest.json`, which records the site commit that drew them, the commit
-of this repository and the sha256 of every result file the site read, and a sha256 per exported file. Before
-the export, the site's own check read every mark, count and table cell of the figures back against these
-result tables directly; `make test` checks here that the manifest's result files are byte for byte the ones
-committed, that every exported file hashes as the manifest says, and that the SVGs carry no live text.
+(components that read the rows of these tables at build time), not by this repository.
 
 | In the post | Results files | CHECK.md |
 |---|---|---|
@@ -177,20 +168,6 @@ loaded is in [DEVIATIONS.md](DEVIATIONS.md) (D1 to D18 for the read, E1 to E7 fo
 each with its reason and its effect on the verdicts; none changes a pre-registered verdict. The rank ranges are
 exploratory: they re-display the pre-registered all-pairs tests and are labelled that way wherever they appear.
 
-## The paper PDF
-
-`paper/kolasinski-2026-leaderboard-neighbors.pdf` is the post typeset as a paper, built from `paper/post.md` (the
-post's text, byte for byte), the four figures in `paper/figures/`, `paper/references.md` and the appendix tables
-in `results/RESULTS.md`. Each figure is set at the text block's width, where its smallest type prints at 7.5 pt or
-more (the build refuses otherwise); a figure taller than a page is continued over pages, cut only between
-boards or rows. Rebuilding it is optional and not part of `make all`: `make paper` needs a Python with playwright
-and pypdf (`PAPER_PY`) and a Chromium binary (`CHROMIUM`; the default is the newest of playwright's cached headless
-shells on an Apple-silicon Mac).
-
-```bash
-make paper PAPER_PY=python3.11 CHROMIUM=/path/to/chrome-headless-shell
-```
-
 ## Limits
 
 From the post: The quantity tested is the difference between two systems on the tasks they both ran. Carrying it
@@ -203,28 +180,9 @@ thresholding of it. 39 of the 278 neighbor pairs are the same model at two effor
 distinct systems by the paper's definition, and none of them separates. The typical distance before systems
 separate is a description of the boards, not a tested quantity.
 
-## Cite
-
-Cite the post. GitHub's "Cite this repository" reads [CITATION.cff](CITATION.cff), which gives the same entry. If you
-use the data, cite Hardy et al. (2026) and their scaffold_eval release as well.
-
-```bibtex
-@misc{kolasinski2026neighbors,
-  author       = {Kolasinski, Taylor},
-  title        = {Can Agent Leaderboards Tell Neighbors Apart? A Paired Reanalysis of the {HAL} Rollouts},
-  year         = {2026},
-  month        = oct,
-  organization = {Poisson Labs},
-  howpublished = {\url{https://poissonlabs.ai/research/can-leaderboards-tell-neighbors-apart/}},
-  note         = {Pre-registered paired reanalysis of the HAL rollouts released with Hardy et al. (2026), arXiv:2610.00651}
-}
-```
-
-The code is at [github.com/poisson-labs/leaderboard-read](https://github.com/poisson-labs/leaderboard-read), release
-tag `v1.0.2`.
-
 ## Licence
 
 MIT, see [LICENSE](LICENSE). `data/canonical/` is derived from scaffold_eval and carries its MIT notice
 ("Copyright (c) 2026 The Authors"), reproduced in [DATA.md](DATA.md). [NOTICE](NOTICE) quotes the terms of every
-third-party item, with its source, and says where none were found.
+third-party item, with its source, and says where none were found. If you use the data, credit Hardy et al.
+(2026) and their scaffold_eval release.

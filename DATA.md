@@ -97,4 +97,4 @@ SOFTWARE.
 ```
 
 The code, results, figures and paper in this repo are under the repo's own MIT licence (`LICENSE`). If you use
-the data, cite the authors' paper and release as well as this study.
+the data, cite the authors' paper and release.

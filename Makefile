@@ -1,7 +1,7 @@
 # One command regenerates every table, figure and the check sheet from data/canonical/.
 PY ?= .venv/bin/python
 
-.PHONY: all read ranges figures render test venv clean paper paper-source
+.PHONY: all read ranges figures render test venv clean
 
 all: read ranges figures render
 
@@ -31,31 +31,6 @@ PROVE ?= git+https://github.com/poisson-labs/prove.git@79d7469b3454a00f1c2382e57
 venv:
 	$(PYTHON) -m venv .venv
 	.venv/bin/pip install --quiet -r requirements.txt "proofload @ $(PROVE)"
-
-# Paper-format PDF of the post. `make paper-source POST_NOTE=...` copies the "## Post" section of the
-# post's markdown source to paper/post.md (only when the text changes; the captions are the "*Figure n.*"
-# paragraphs in it);
-# `make paper` builds from that copy, the figures exported from the published page in paper/figures/ (with
-# their manifest) and the references in paper/references.md, then prints with headless Chromium and reads
-# the text back out of the PDF to check it against paper/post.md.
-# `make paper AUTHORS_COPY=1` builds the copy for the paper's authors, with one extra line under the date,
-# as <stem>-authors.pdf.
-POST_NOTE ?=
-PAPER_PY ?= python3.11
-# playwright's cached headless shell on a Mac, the newest build present; pass CHROMIUM=... for any other binary
-CHROMIUM ?= $(lastword $(sort $(wildcard $(HOME)/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-mac-arm64/chrome-headless-shell)))
-PAPER_STEM ?= paper/kolasinski-2026-leaderboard-neighbors
-AUTHORS_COPY ?=
-PAPER_PDF ?= $(PAPER_STEM)$(if $(filter 1,$(AUTHORS_COPY)),-authors).pdf
-
-paper-source:
-	@test -n "$(POST_NOTE)" || { echo "make paper-source needs POST_NOTE=<the post's markdown source>"; exit 2; }
-	$(PY) -m lbread.paper source --note "$(POST_NOTE)"
-
-paper:
-	$(PY) -m lbread.paper html $(if $(filter 1,$(AUTHORS_COPY)),--authors-copy)
-	$(PAPER_PY) scripts/print_paper.py --chromium "$(CHROMIUM)" paper/build/paper.html $(PAPER_PDF)
-	$(PAPER_PY) scripts/check_paper_text.py paper/post.md $(PAPER_PDF)
 
 clean:
 	rm -rf store results figures CHECK.md

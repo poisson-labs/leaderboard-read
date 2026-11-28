@@ -289,40 +289,12 @@ Checked on 2026-11-28. Short revisions are expanded in DATA.md and manifest/.
 
 
 ================================================================================================
-3. Fonts in shipped figures and PDFs
+3. Fonts in shipped figures
 ================================================================================================
 
-3.1 STIX Two Text and STIX Two Math 2.13
-    Used: subsets embedded in paper/kolasinski-2026-leaderboard-neighbors.pdf and
-    paper/kolasinski-2026-leaderboard-neighbors-authors.pdf (the body text and mathematics).
-    Source: https://github.com/stipub/stixfonts
-    Terms: the fonts' own licence record (name table entry 13) reads: "This Font Software is
-    licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ
-    at: https://scripts.sil.org/OFL". The licence text:
-    https://github.com/stipub/stixfonts/blob/bea1dc9a3cc2d8b57e412dfd0f448a84382dfe46/OFL.txt
-    Copyright line in the fonts: "Copyright 2001-2021 The STIX Fonts Project Authors
-    (https://github.com/stipub/stixfonts)". The grant in the SIL Open Font License 1.1:
-    "Permission is hereby granted, free of charge, to any person obtaining a copy of the Font
-    Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and
-    unmodified copies of the Font Software, subject to the following conditions:"
-
-3.2 Geist and Geist Mono
-    Used: the glyph outlines in paper/figures/*.svg and the text in paper/figures/*_600dpi.png
-    (and so the figures in both PDFs) are drawn in these fonts, exported from the published page.
-    Terms: https://github.com/google/fonts/blob/1d9058a0342c5900d6088cdf81a518291edb45e3/ofl/geist/OFL.txt
-    and https://github.com/google/fonts/blob/c5ab61088c14548190abde878e8062f293ba67ac/ofl/geistmono/OFL.txt
-    "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)"
-    "This Font Software is licensed under the SIL Open Font License, Version 1.1."
-    "Permission is hereby granted, free of charge, to any person obtaining a copy of the Font
-    Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and
-    unmodified copies of the Font Software, subject to the following conditions:"
-
-3.3 DejaVu Sans and DejaVu Sans Mono (bundled with matplotlib)
+3.1 DejaVu Sans (bundled with matplotlib)
     Used: matplotlib renders the text of every PNG in figures/ in DejaVu Sans; the SVGs there keep
-    their text as live text naming it as the font (no font file is embedded). A subset of DejaVu
-    Sans Mono, the copy matplotlib ships (mpl-data/fonts/ttf/DejaVuSansMono.ttf), is embedded in
-    both PDFs in paper/ for the BibTeX block; the paper build loads that file, and its read-back
-    refuses any embedded font other than STIX Two and DejaVu Sans Mono.
+    their text as live text naming it as the font (no font file is embedded).
     Terms: https://github.com/matplotlib/matplotlib/blob/v3.11.2/lib/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU
     "Fonts are (c) Bitstream (see below). DejaVu changes are in public domain."
     "Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts
