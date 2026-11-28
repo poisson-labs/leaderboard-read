@@ -306,15 +306,7 @@ Checked on 2026-11-28. Short revisions are expanded in DATA.md and manifest/.
     Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and
     unmodified copies of the Font Software, subject to the following conditions:"
 
-3.2 Menlo (Apple)
-    Used: a subset is embedded in both PDFs in paper/, for the BibTeX block (the build's monospace
-    font on the Mac that printed them).
-    Terms: NOT VERIFIED. The font's copyright record reads "Copyright © 2009 Apple Inc. Copyright ©
-    2006 by Tavmjong Bah. Copyright © 2003 by Bitstream, Inc. All Rights Reserved." It carries no
-    licence record, and its embedding flag (OS/2 fsType 0) sets no embedding restriction. No
-    licence covering redistribution of the embedded subset was found.
-
-3.3 Geist and Geist Mono
+3.2 Geist and Geist Mono
     Used: the glyph outlines in paper/figures/*.svg and the text in paper/figures/*_600dpi.png
     (and so the figures in both PDFs) are drawn in these fonts, exported from the published page.
     Terms: https://github.com/google/fonts/blob/1d9058a0342c5900d6088cdf81a518291edb45e3/ofl/geist/OFL.txt
@@ -325,9 +317,12 @@ Checked on 2026-11-28. Short revisions are expanded in DATA.md and manifest/.
     Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and
     unmodified copies of the Font Software, subject to the following conditions:"
 
-3.4 DejaVu Sans (bundled with matplotlib)
-    Used: matplotlib renders the text of every PNG in figures/ in it; the SVGs there keep their
-    text as live text naming it as the font (no font file is embedded).
+3.3 DejaVu Sans and DejaVu Sans Mono (bundled with matplotlib)
+    Used: matplotlib renders the text of every PNG in figures/ in DejaVu Sans; the SVGs there keep
+    their text as live text naming it as the font (no font file is embedded). A subset of DejaVu
+    Sans Mono, the copy matplotlib ships (mpl-data/fonts/ttf/DejaVuSansMono.ttf), is embedded in
+    both PDFs in paper/ for the BibTeX block; the paper build loads that file, and its read-back
+    refuses any embedded font other than STIX Two and DejaVu Sans Mono.
     Terms: https://github.com/matplotlib/matplotlib/blob/v3.11.2/lib/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU
     "Fonts are (c) Bitstream (see below). DejaVu changes are in public domain."
     "Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts
