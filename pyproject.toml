@@ -1,0 +1,38 @@
+# Project metadata and tool settings. The analysis is run from the repository (`make venv`, `make all`,
+# `make test`), not installed as a package; requirements.txt holds the exact versions the results were
+# built with, and the floors below are those versions.
+[project]
+name = "leaderboard-read"
+version = "1.0.2"
+description = "A pre-registered paired reanalysis of the public HAL agent leaderboard rollouts: can a leaderboard tell neighboring entries apart?"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Taylor Kolasinski", email = "work@poissonlabs.ai" }]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pandas>=2.3.3",
+    "scipy>=1.17.1",
+    "proofload @ git+https://github.com/poisson-labs/prove.git@79d7469b3454a00f1c2382e57aac4fb962810a9b",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.1.1", "ruff>=0.15"]
+paper = ["playwright>=1.40", "pypdf>=6.16.1"]
+
+[project.urls]
+Homepage = "https://poissonlabs.ai/research/can-leaderboards-tell-neighbors-apart/"
+Repository = "https://github.com/poisson-labs/leaderboard-read"
+
+[tool.ruff]
+line-length = 220
+target-version = "py311"
+extend-exclude = ["data", "store", "paper/build"]
+
+[tool.ruff.lint]
+# Errors only: undefined names, unused imports and variables, syntax and import errors.
+select = ["E4", "E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
