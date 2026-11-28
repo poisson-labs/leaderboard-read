@@ -237,7 +237,7 @@ def q2(panel: Panel, q1r: Q1Result, power_table: PairedPower) -> dict[str, Any]:
 
     def paired_conditional(p: float) -> float | None:
         """At a fixed discordant count n_d = round(psi n): the smallest net swing with
-        exact-binomial power >= 0.8, beside the primary for the evidence-03 check."""
+        exact-binomial power >= 0.8, beside the primary for the check of the pre-data power estimate."""
         nd = int(round(p * n))
         if nd == 0:
             return None

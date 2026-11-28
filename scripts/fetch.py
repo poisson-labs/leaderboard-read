@@ -32,8 +32,8 @@ HAL_BENCHMARKS = [
 ]
 
 # Exact revisions. Short forms named in the spec are expanded here after being
-# resolved against the hosts on 2026-10-19; see reports/ and the evidence note
-# for what each short form turned out to be.
+# resolved against the hosts on 2026-10-19; see reports/reconciliation.md for
+# what each short form turned out to be.
 SOURCES: dict[str, dict] = {
     "scaffold_eval": {
         "kind": "git",

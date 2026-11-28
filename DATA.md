@@ -2,6 +2,8 @@
 
 Every number in this repo comes from one file pair released by the paper's authors. This page says where it
 comes from, what is committed here, what is fetched, and under which licence each is used.
+[NOTICE](NOTICE) quotes the licence grant or terms of every third-party item the repository ships,
+derives from, fetches or installs, each with its source URL, and says where no terms were found.
 
 ## Source
 
@@ -95,4 +97,4 @@ SOFTWARE.
 ```
 
 The code, results, figures and paper in this repo are under the repo's own MIT licence (`LICENSE`). If you use
-the data, cite the authors' paper and release as well as this study.
+the data, cite the authors' paper and release.

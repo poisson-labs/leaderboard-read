@@ -1,0 +1,305 @@
+leaderboard-read
+Copyright (c) 2026 Taylor Kolasinski / Poisson Labs
+Licensed under the MIT License (see LICENSE).
+
+This repository ships, derives from, or fetches the third-party material listed below. Each entry
+says what is used, how (shipped in this repository, derived and shipped, fetched at run time, or
+installed by `make venv`), and the licence grant or terms quoted from the upstream file or page
+named beside it. Where no terms could be found, or where they could not be verified, the entry
+says so; nothing here asserts a permission the upstream source does not state.
+
+Checked on 2026-11-28. Short revisions are expanded in DATA.md and manifest/.
+
+
+================================================================================================
+1. Data
+================================================================================================
+
+1.1 scaffold_eval (the HAL and Harbor Index outcome matrices)
+    Used: derived and shipped. data/canonical/hal_rollouts.csv and
+    data/canonical/harbor_outcomes.csv are one row per source row of data/hal_response_matrix.csv
+    and data/harbor_index_data.csv; every result, table and figure here is computed from them.
+    Source: https://github.com/hardy-education/scaffold_eval at e7ec46439b68badb3f87e55230bcf128c76a992a
+    Terms: https://github.com/hardy-education/scaffold_eval/blob/e7ec46439b68badb3f87e55230bcf128c76a992a/LICENSE
+
+        MIT License
+
+        Copyright (c) 2026 The Authors
+
+        Permission is hereby granted, free of charge, to any person obtaining a copy
+        of this software and associated documentation files (the "Software"), to deal
+        in the Software without restriction, including without limitation the rights
+        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+        copies of the Software, and to permit persons to whom the Software is
+        furnished to do so, subject to the following conditions:
+
+        The above copyright notice and this permission notice shall be included in all
+        copies or substantial portions of the Software.
+
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+        SOFTWARE.
+
+1.2 The HAL rollouts (Holistic Agent Leaderboard; Kapoor et al., arXiv:2510.11977)
+    Used: the HAL outcomes in 1.1 are scaffold_eval's parsed matrix of the public HAL release. This
+    repository holds only that matrix (task identifiers and binary outcomes), not the rollout traces.
+    Source of that statement:
+    https://github.com/hardy-education/scaffold_eval/blob/e7ec46439b68badb3f87e55230bcf128c76a992a/data/README.md
+    ("Provenance": "Rollout outcomes come from the public HAL release (Kapoor et al., 2024). This
+    repository redistributes only the parsed outcome matrix — task identifiers and binary scores —
+    not the rollout traces themselves.")
+    Terms: NOT VERIFIED. No licence or terms of use for the released HAL results or traces were
+    found on https://hal.cs.princeton.edu/ or https://hal.cs.princeton.edu/about, and the HAL harness
+    repository has no licence (1.6). The HAL paper itself, https://arxiv.org/abs/2510.11977v1, is under
+    arXiv's non-exclusive distribution licence (http://arxiv.org/licenses/nonexclusive-distrib/1.0/),
+    which covers the paper, not the data. The outcomes are used here as scaffold_eval releases them,
+    under 1.1.
+
+1.3 Harbor Index outcomes (Shi et al., arXiv:2609.04298)
+    Used: the Harbor Index outcomes in 1.1, as scaffold_eval releases them.
+    Terms: NOT VERIFIED. The paper (https://arxiv.org/abs/2609.04298v3, arXiv non-exclusive
+    distribution licence) says the artifacts are released as open source but names no licence, and
+    https://github.com/harbor-framework/harbor-index has no licence file and states none (1.7). The
+    outcomes are used here as scaffold_eval releases them, under 1.1.
+
+1.4 Every Eval Ever datastore (evaleval/EEE_datastore)
+    Used: derived and shipped. data/canonical/rerun_pairs_hal_entries.csv matches each HAL rerun's
+    accuracy against HAL's leaderboard entries in this datastore (scripts/rerun_hal_entries.py).
+    Fetched by scripts/fetch.py; the raw files are not committed.
+    Source: https://huggingface.co/datasets/evaleval/EEE_datastore at 31dc7a73be4326daa46cb32b2be012e9740ebfff
+    Terms: https://huggingface.co/datasets/evaleval/EEE_datastore/blob/31dc7a73be4326daa46cb32b2be012e9740ebfff/README.md
+    The dataset card's metadata reads "license: mit", and its "License" section reads:
+
+        The collection is released under the MIT license. Individual records describe results
+        produced elsewhere and remain subject to the terms of their original sources;
+        `evaluation_results[].source_data` and `source_metadata` record where each came from.
+
+    The datastore has no LICENSE file and names no copyright holder. The records used here are
+    HAL's (1.2), whose own terms are not verified.
+
+1.5 razam2/hal-response-matrix
+    Used: fetched by scripts/fetch.py as a cross-check of the HAL matrix (reports/reconciliation.md).
+    Nothing from it is committed.
+    Source: https://huggingface.co/datasets/razam2/hal-response-matrix at 4a34568c900dc790d3d49e4ab4c2235db280eca9
+    Terms: https://huggingface.co/datasets/razam2/hal-response-matrix/blob/4a34568c900dc790d3d49e4ab4c2235db280eca9/README.md
+    The dataset card's metadata reads "license: cc-by-4.0" (Creative Commons Attribution 4.0,
+    https://creativecommons.org/licenses/by/4.0/). The card carries no other text.
+
+1.6 princeton-pli/hal-harness
+    Used: fetched by scripts/fetch.py and read only (the HAL harness code). Nothing from it is
+    committed or run.
+    Source: https://github.com/princeton-pli/hal-harness/tree/16bb03ebc11577fb5ea6dc8bb6c968387085e6aa
+    Terms: NONE FOUND. No LICENSE file at this revision, no licence in its README or pyproject.toml,
+    and GitHub's API reports no licence.
+
+1.7 harbor-framework/harbor-index
+    Used: fetched by scripts/fetch.py and read only (Harbor Index task definitions). Nothing from it
+    is committed.
+    Source: https://github.com/harbor-framework/harbor-index/tree/5399ea1026fb2c7fc384cf8acd91a7d10fc943f3
+    Terms: NONE FOUND. No LICENSE file at this revision, no licence in its README, and GitHub's API
+    reports no licence.
+
+1.8 Hardy, Azam, Reuel, Kochenderfer and Koyejo (2026), arXiv:2610.00651v1
+    Used: fetched by scripts/fetch.py; its published counts are checked against the data in
+    reports/reconciliation.md. The paper is not committed.
+    Source: https://arxiv.org/abs/2610.00651v1
+    Terms: the abstract page's licence link is Creative Commons Attribution 4.0,
+    http://creativecommons.org/licenses/by/4.0/
+
+
+================================================================================================
+2. Code installed by `make venv` (not shipped in this repository)
+================================================================================================
+
+2.1 Poisson Prove (package `proofload` 0.0.1)
+    Used: installed unmodified by `make venv`; the paired tests run through it.
+    Source: https://github.com/poisson-labs/prove at 79d7469b3454a00f1c2382e57aac4fb962810a9b
+    Terms: https://github.com/poisson-labs/prove/blob/79d7469b3454a00f1c2382e57aac4fb962810a9b/LICENSE
+
+        MIT License
+
+        Copyright (c) 2026 Poisson Labs
+
+        Permission is hereby granted, free of charge, to any person obtaining a copy
+        of this software and associated documentation files (the "Software"), to deal
+        in the Software without restriction, including without limitation the rights
+        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+        copies of the Software, and to permit persons to whom the Software is
+        furnished to do so, subject to the following conditions:
+
+        The above copyright notice and this permission notice shall be included in all
+        copies or substantial portions of the Software.
+
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+        SOFTWARE.
+
+2.2 Python packages in requirements.txt
+    Used: installed from PyPI by `make venv` at the exact versions listed. None is shipped here.
+    For each: the PyPI release page, the licence file inside its wheel, the copyright line, and the
+    grant quoted from that file. Each file's full text, with its conditions and disclaimer, is in
+    the installed package.
+
+    contourpy 1.3.3 (https://pypi.org/project/contourpy/1.3.3/; contourpy-1.3.3.dist-info/LICENSE)
+        BSD 3-Clause License. "Copyright (c) 2021-2025, ContourPy Developers. All rights reserved."
+        "Redistribution and use in source and binary forms, with or without modification, are
+        permitted provided that the following conditions are met:"
+
+    cycler 0.12.1 (https://pypi.org/project/cycler/0.12.1/; cycler-0.12.1.dist-info/LICENSE)
+        "Copyright (c) 2015, matplotlib project All rights reserved."
+        "Redistribution and use in source and binary forms, with or without modification, are
+        permitted provided that the following conditions are met:"
+
+    fonttools 4.67.0 (https://pypi.org/project/fonttools/4.67.0/; fonttools-4.67.0.dist-info/licenses/LICENSE)
+        MIT License. "Copyright (c) 2017 Just van Rossum"
+        "Permission is hereby granted, free of charge, to any person obtaining a copy of this
+        software and associated documentation files (the "Software"), to deal in the Software
+        without restriction, including without limitation the rights to use, copy, modify, merge,
+        publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+        to whom the Software is furnished to do so, subject to the following conditions:"
+
+    iniconfig 2.3.1 (https://pypi.org/project/iniconfig/2.3.1/; iniconfig-2.3.1.dist-info/licenses/LICENSE)
+        The MIT License (MIT). "Copyright (c) 2010 - 2023 Holger Krekel and others"
+        "Permission is hereby granted, free of charge, to any person obtaining a copy of this
+        software and associated documentation files (the "Software"), to deal in the Software
+        without restriction, including without limitation the rights to use, copy, modify, merge,
+        publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+        to whom the Software is furnished to do so, subject to the following conditions:"
+
+    kiwisolver 1.5.1 (https://pypi.org/project/kiwisolver/1.5.1/; kiwisolver-1.5.1.dist-info/licenses/LICENSE)
+        "Kiwi is licensed under the terms of the Modified BSD License (also known as New or Revised
+        BSD), as follows:" "Copyright (c) 2013-2026, Nucleic Development Team"
+        "Redistribution and use in source and binary forms, with or without modification, are
+        permitted provided that the following conditions are met:"
+
+    matplotlib 3.11.2 (https://pypi.org/project/matplotlib/3.11.2/; matplotlib-3.11.2.dist-info/LICENSE)
+        "License agreement for matplotlib versions 1.3.0 and later"
+        "2. Subject to the terms and conditions of this License Agreement, MDT hereby grants
+        Licensee a nonexclusive, royalty-free, world-wide license to reproduce, analyze, test,
+        perform and/or display publicly, prepare derivative works, distribute, and otherwise use
+        matplotlib alone or in any derivative version, provided, however, that MDT's License
+        Agreement and MDT's notice of copyright, i.e., "Copyright (c) 2012- Matplotlib Development
+        Team; All Rights Reserved" are retained in matplotlib alone or in any derivative version
+        prepared by Licensee."
+
+    numpy 2.4.6 (https://pypi.org/project/numpy/2.4.6/; numpy-2.4.6.dist-info/licenses/LICENSE.txt)
+        License expression in its metadata: "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        (the bundled components' licences are under numpy-2.4.6.dist-info/licenses/).
+        "Copyright (c) 2005-2025, NumPy Developers. All rights reserved."
+        "Redistribution and use in source and binary forms, with or without modification, are
+        permitted provided that the following conditions are met:"
+
+    packaging 26.3 (https://pypi.org/project/packaging/26.3/; packaging-26.3.dist-info/licenses/LICENSE)
+        "This software is made available under the terms of *either* of the licenses found in
+        LICENSE.APACHE or LICENSE.BSD. Contributions to this software is made under the terms of
+        *both* these licenses."
+
+    pandas 2.3.3 (https://pypi.org/project/pandas/2.3.3/; pandas-2.3.3.dist-info/LICENSE)
+        BSD 3-Clause License. "Copyright (c) 2008-2011, AQR Capital Management, LLC, Lambda
+        Foundry, Inc. and PyData Development Team All rights reserved."
+        "Redistribution and use in source and binary forms, with or without modification, are
+        permitted provided that the following conditions are met:"
+
+    pillow 13.0.0 (https://pypi.org/project/pillow/13.0.0/; pillow-13.0.0.dist-info/licenses/LICENSE)
+        "Like PIL, Pillow is licensed under the open source MIT-CMU License:"
+        "Permission to use, copy, modify and distribute this software and its documentation for
+        any purpose and without fee is hereby granted, provided that the above copyright notice
+        appears in all copies, and that both that copyright notice and this permission notice
+        appear in supporting documentation, and that the name of Secret Labs AB or the author not
+        be used in advertising or publicity pertaining to distribution of the software without
+        specific, written prior permission."
+
+    pluggy 1.7.0 (https://pypi.org/project/pluggy/1.7.0/; pluggy-1.7.0.dist-info/licenses/LICENSE)
+        The MIT License (MIT). "Copyright (c) 2015 holger krekel (rather uses bitbucket/hpk42)"
+        "Permission is hereby granted, free of charge, to any person obtaining a copy of this
+        software and associated documentation files (the "Software"), to deal in the Software
+        without restriction, including without limitation the rights to use, copy, modify, merge,
+        publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+        to whom the Software is furnished to do so, subject to the following conditions:"
+
+    pyarrow 26.0.0 (https://pypi.org/project/pyarrow/26.0.0/; pyarrow-26.0.0.dist-info/licenses/LICENSE.txt
+        and NOTICE.txt)
+        Apache License, Version 2.0. "2. Grant of Copyright License. Subject to the terms and
+        conditions of this License, each Contributor hereby grants to You a perpetual, worldwide,
+        non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare
+        Derivative Works of, publicly display, publicly perform, sublicense, and distribute the
+        Work and such Derivative Works in Source or Object form."
+
+    Pygments 2.21.0 (https://pypi.org/project/Pygments/2.21.0/; pygments-2.21.0.dist-info/licenses/LICENSE)
+        "Copyright (c) 2006-2022 by the respective authors (see AUTHORS file). All rights reserved."
+        "Redistribution and use in source and binary forms, with or without modification, are
+        permitted provided that the following conditions are met:"
+
+    pyparsing 3.3.3 (https://pypi.org/project/pyparsing/3.3.3/; pyparsing-3.3.3.dist-info/licenses/LICENSE)
+        "Copyright (c) 2003-2025 Paul McGuire"
+        "Permission is hereby granted, free of charge, to any person obtaining a copy of this
+        software and associated documentation files (the "Software"), to deal in the Software
+        without restriction, including without limitation the rights to use, copy, modify, merge,
+        publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+        to whom the Software is furnished to do so, subject to the following conditions:"
+
+    pytest 9.1.1 (https://pypi.org/project/pytest/9.1.1/; pytest-9.1.1.dist-info/licenses/LICENSE)
+        The MIT License (MIT). "Copyright (c) 2004 Holger Krekel and others"
+        "Permission is hereby granted, free of charge, to any person obtaining a copy of this
+        software and associated documentation files (the "Software"), to deal in the Software
+        without restriction, including without limitation the rights to use, copy, modify, merge,
+        publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+        to whom the Software is furnished to do so, subject to the following conditions:"
+
+    python-dateutil 2.9.0.post0 (https://pypi.org/project/python-dateutil/2.9.0.post0/;
+        python_dateutil-2.9.0.post0.dist-info/LICENSE)
+        Dual licensed (Apache 2.0 and BSD 3-Clause, per its classifiers). "Copyright 2017- Paul
+        Ganssle <paul@ganssle.io> Copyright 2017- dateutil contributors (see AUTHORS file)"
+        "Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
+        except in compliance with the License."
+
+    pytz 2026.5 (https://pypi.org/project/pytz/2026.5/; pytz-2026.5.dist-info/LICENSE.txt)
+        "Copyright (c) 2003-2019 Stuart Bishop <stuart@stuartbishop.net>"
+        "Permission is hereby granted, free of charge, to any person obtaining a copy of this
+        software and associated documentation files (the "Software"), to deal in the Software
+        without restriction, including without limitation the rights to use, copy, modify, merge,
+        publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+        to whom the Software is furnished to do so, subject to the following conditions:"
+
+    scipy 1.17.1 (https://pypi.org/project/scipy/1.17.1/; scipy-1.17.1.dist-info/LICENSE.txt)
+        "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers. All rights reserved."
+        "Redistribution and use in source and binary forms, with or without modification, are
+        permitted provided that the following conditions are met:"
+
+    six 1.17.0 (https://pypi.org/project/six/1.17.0/; six-1.17.0.dist-info/LICENSE)
+        "Copyright (c) 2010-2024 Benjamin Peterson"
+        "Permission is hereby granted, free of charge, to any person obtaining a copy of this
+        software and associated documentation files (the "Software"), to deal in the Software
+        without restriction, including without limitation the rights to use, copy, modify, merge,
+        publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+        to whom the Software is furnished to do so, subject to the following conditions:"
+
+    tzdata 2026.5 (https://pypi.org/project/tzdata/2026.5/; tzdata-2026.5.dist-info/licenses/LICENSE)
+        "Apache Software License 2.0" "Copyright (c) 2020, Paul Ganssle (Google) Copyright (c)
+        2026, Stan Ulbrych" "Licensed under the Apache License, Version 2.0 (the "License"); you
+        may not use this file except in compliance with the License."
+
+
+================================================================================================
+3. Fonts in shipped figures
+================================================================================================
+
+3.1 DejaVu Sans (bundled with matplotlib)
+    Used: matplotlib renders the text of every PNG in figures/ in DejaVu Sans; the SVGs there keep
+    their text as live text naming it as the font (no font file is embedded).
+    Terms: https://github.com/matplotlib/matplotlib/blob/v3.11.2/lib/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU
+    "Fonts are (c) Bitstream (see below). DejaVu changes are in public domain."
+    "Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts
+    accompanying this license ("Fonts") and associated documentation files (the "Font
+    Software"), to reproduce and distribute the Font Software, including without limitation the
+    rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software,
+    and to permit persons to whom the Font Software is furnished to do so, subject to the
+    following conditions:"

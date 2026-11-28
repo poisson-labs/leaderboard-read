@@ -1,0 +1,12 @@
+# Raw downloads are fetched by scripts/fetch.py at pinned revisions; never committed.
+data/raw/
+# Local virtualenv and Python caches.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# Prove stores are rebuilt by `make all` from data/canonical/.
+store/
+# Working notes stay out of the repo.
+devlog.md
