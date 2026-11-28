@@ -28,7 +28,6 @@ from lbread import (
     SOURCE_REV,
 )
 from lbread.analysis import (
-    Q1Result,
     noise_rate_for,
     all_pairs,
     harbor_groupings,
