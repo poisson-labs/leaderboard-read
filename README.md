@@ -101,7 +101,7 @@ not the pinned commit.
 make all
 ```
 
-**4. Run the checks.** 184 checks, about 20 seconds.
+**4. Run the checks.** 170 checks, about 20 seconds.
 
 ```bash
 make test
